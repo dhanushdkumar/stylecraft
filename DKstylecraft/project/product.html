@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - StyleCraft</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <i class="fas fa-tshirt"></i>
+                    <span>StyleCraft</span>
+                </a>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="shop.html" class="nav-link">Shop</a></li>
+                <li class="dropdown">
+                    <a href="#" class="nav-link">Categories <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="shop.html?category=shirts">Shirts</a>
+                        <a href="shop.html?category=jeans">Jeans</a>
+                        <a href="shop.html?category=jackets">Jackets</a>
+                        <a href="shop.html?category=shoes">Shoes</a>
+                        <a href="shop.html?category=accessories">Accessories</a>
+                    </div>
+                </li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <div class="search-container">
+                    <input type="text" placeholder="Search products..." class="search-input" id="searchInput">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                <a href="cart.html" class="nav-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <a href="login.html" class="nav-icon" id="userIcon">
+                    <i class="fas fa-user"></i>
+                </a>
+                <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a href="shop.html">Shop</a>
+            <span>/</span>
+            <span id="productBreadcrumb">Product</span>
+        </div>
+    </div>
+
+    <!-- Product Details -->
+    <section class="product-details">
+        <div class="container">
+            <div class="product-container">
+                <!-- Product Images -->
+                <div class="product-images">
+                    <div class="main-image">
+                        <img id="mainProductImage" src="" alt="Product Image">
+                        <div class="zoom-icon">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                    <div class="image-thumbnails" id="imageThumbnails">
+                        <!-- Thumbnails will be loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-info">
+                    <div class="product-badges" id="productBadges">
+                        <!-- Badges will be loaded dynamically -->
+                    </div>
+                    <h1 class="product-title" id="productTitle">Product Name</h1>
+                    <div class="product-rating" id="productRating">
+                        <!-- Rating will be loaded dynamically -->
+                    </div>
+                    <div class="product-price" id="productPrice">
+                        <!-- Price will be loaded dynamically -->
+                    </div>
+                    <p class="product-description" id="productDescription">
+                        Product description will be loaded here.
+                    </p>
+
+                    <!-- Product Options -->
+                    <div class="product-options">
+                        <!-- Size Selection -->
+                        <div class="option-group">
+                            <h4>Size</h4>
+                            <div class="size-options" id="sizeOptions">
+                                <!-- Size options will be loaded dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Color Selection -->
+                        <div class="option-group">
+                            <h4>Color</h4>
+                            <div class="color-options" id="colorOptions">
+                                <!-- Color options will be loaded dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Quantity -->
+                        <div class="option-group">
+                            <h4>Quantity</h4>
+                            <div class="quantity-selector">
+                                <button class="quantity-btn" id="decreaseQty">-</button>
+                                <input type="number" id="quantity" value="1" min="1" max="10">
+                                <button class="quantity-btn" id="increaseQty">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-large" id="addToCartBtn">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                        <button class="btn btn-secondary btn-large" id="buyNowBtn">
+                            Buy Now
+                        </button>
+                        <button class="btn-icon wishlist-btn" id="wishlistBtn">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+
+                    <!-- Product Features -->
+                    <div class="product-features">
+                        <div class="feature">
+                            <i class="fas fa-truck"></i>
+                            <span>Free Shipping on orders over $75</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-undo"></i>
+                            <span>30-day return policy</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>2-year warranty</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Tabs -->
+    <section class="product-tabs">
+        <div class="container">
+            <div class="tabs-nav">
+                <button class="tab-btn active" data-tab="description">Description</button>
+                <button class="tab-btn" data-tab="reviews">Reviews</button>
+                <button class="tab-btn" data-tab="shipping">Shipping & Returns</button>
+            </div>
+
+            <div class="tab-content active" id="description">
+                <h3>Product Details</h3>
+                <div id="productDetailContent">
+                    <!-- Detailed description will be loaded here -->
+                </div>
+            </div>
+
+            <div class="tab-content" id="reviews">
+                <div class="reviews-summary">
+                    <div class="rating-overview">
+                        <div class="average-rating">
+                            <span class="rating-score" id="avgRating">0.0</span>
+                            <div class="stars" id="avgStars"></div>
+                            <span class="review-count" id="totalReviews">0 Reviews</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="reviews-list" id="reviewsList">
+                    <!-- Reviews will be loaded dynamically -->
+                </div>
+                <button class="btn btn-secondary" id="loadMoreReviews">Load More Reviews</button>
+            </div>
+
+            <div class="tab-content" id="shipping">
+                <h3>Shipping Information</h3>
+                <ul>
+                    <li>Free standard shipping on orders over $75</li>
+                    <li>Express shipping available for $9.99</li>
+                    <li>Orders processed within 1-2 business days</li>
+                    <li>Delivery time: 3-7 business days</li>
+                </ul>
+                <h3>Returns & Exchanges</h3>
+                <ul>
+                    <li>30-day return policy</li>
+                    <li>Items must be in original condition with tags</li>
+                    <li>Free returns on defective items</li>
+                    <li>Exchange available for different sizes/colors</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="related-products">
+        <div class="container">
+            <h2 class="section-title">You May Also Like</h2>
+            <div class="products-grid" id="relatedProducts">
+                <!-- Related products will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Zoom Modal -->
+    <div class="zoom-modal" id="zoomModal">
+        <div class="zoom-modal-content">
+            <span class="close-zoom">&times;</span>
+            <img id="zoomImage" src="" alt="Zoomed Product Image">
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>StyleCraft</h3>
+                    <p>Premium men's clothing for the modern gentleman.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +91 9342135410</li>
+                        <li><i class="fas fa-envelope"></i> dkcart@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Puthiamputhur, Thoothukudi - 628 402.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 StyleCraft. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/product.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - StyleCraft</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <i class="fas fa-tshirt"></i>
+                    <span>StyleCraft</span>
+                </a>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="shop.html" class="nav-link active">Shop</a></li>
+                <li class="dropdown">
+                    <a href="#" class="nav-link">Categories <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="shop.html?category=shirts">Shirts</a>
+                        <a href="shop.html?category=jeans">Jeans</a>
+                        <a href="shop.html?category=jackets">Jackets</a>
+                        <a href="shop.html?category=shoes">Shoes</a>
+                        <a href="shop.html?category=accessories">Accessories</a>
+                    </div>
+                </li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <div class="search-container">
+                    <input type="text" placeholder="Search products..." class="search-input" id="searchInput">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                <a href="cart.html" class="nav-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <a href="login.html" class="nav-icon" id="userIcon">
+                    <i class="fas fa-user"></i>
+                </a>
+                <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Shop Header -->
+    <section class="shop-header">
+        <div class="container">
+            <h1>Shop All Products</h1>
+            <p>Discover our complete collection of premium men's clothing</p>
+        </div>
+    </section>
+
+    <!-- Shop Container -->
+    <section class="shop-container">
+        <div class="container">
+            <!-- Filters Sidebar -->
+            <aside class="filters-sidebar" id="filtersSidebar">
+                <div class="filters-header">
+                    <h3>Filters</h3>
+                    <button class="clear-filters" id="clearFilters">Clear All</button>
+                </div>
+
+                <!-- Category Filter -->
+                <div class="filter-group">
+                    <h4>Category</h4>
+                    <div class="filter-options">
+                        <label class="filter-option">
+                            <input type="checkbox" name="category" value="shirts">
+                            <span class="checkmark"></span>
+                            Shirts
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" name="category" value="jeans">
+                            <span class="checkmark"></span>
+                            Jeans & Pants
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" name="category" value="jackets">
+                            <span class="checkmark"></span>
+                            Jackets
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" name="category" value="shoes">
+                            <span class="checkmark"></span>
+                            Shoes
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" name="category" value="accessories">
+                            <span class="checkmark"></span>
+                            Accessories
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Price Filter -->
+                <div class="filter-group">
+                    <h4>Price Range</h4>
+                    <div class="price-range">
+                        <input type="range" id="priceRange" min="0" max="500" value="500" class="slider">
+                        <div class="price-values">
+                            <span>$0</span>
+                            <span id="priceValue">$500</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Size Filter -->
+                <div class="filter-group">
+                    <h4>Size</h4>
+                    <div class="filter-options">
+                        <label class="filter-option">
+                            <input type="checkbox" name="size" value="XS">
+                            <span class="checkmark"></span>
+                            XS
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" name="size" value="S">
+                            <span class="checkmark"></span>
+                            S
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" name="size" value="M">
+                            <span class="checkmark"></span>
+                            M
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" name="size" value="L">
+                            <span class="checkmark"></span>
+                            L
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" name="size" value="XL">
+                            <span class="checkmark"></span>
+                            XL
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" name="size" value="XXL">
+                            <span class="checkmark"></span>
+                            XXL
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Color Filter -->
+                <div class="filter-group">
+                    <h4>Color</h4>
+                    <div class="color-options">
+                        <label class="color-option" data-color="black">
+                            <input type="checkbox" name="color" value="black">
+                            <span class="color-swatch" style="background: #000"></span>
+                        </label>
+                        <label class="color-option" data-color="white">
+                            <input type="checkbox" name="color" value="white">
+                            <span class="color-swatch" style="background: #fff; border: 1px solid #ddd"></span>
+                        </label>
+                        <label class="color-option" data-color="blue">
+                            <input type="checkbox" name="color" value="blue">
+                            <span class="color-swatch" style="background: #2563eb"></span>
+                        </label>
+                        <label class="color-option" data-color="gray">
+                            <input type="checkbox" name="color" value="gray">
+                            <span class="color-swatch" style="background: #6b7280"></span>
+                        </label>
+                        <label class="color-option" data-color="brown">
+                            <input type="checkbox" name="color" value="brown">
+                            <span class="color-swatch" style="background: #92400e"></span>
+                        </label>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Shop Content -->
+            <main class="shop-main">
+                <!-- Shop Controls -->
+                <div class="shop-controls">
+                    <div class="shop-info">
+                        <span id="productCount">0 Products</span>
+                        <button class="mobile-filters-toggle" id="mobileFiltersToggle">
+                            <i class="fas fa-filter"></i>
+                            Filters
+                        </button>
+                    </div>
+                    <div class="sort-options">
+                        <select id="sortSelect">
+                            <option value="featured">Featured</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="newest">Newest</option>
+                            <option value="rating">Highest Rated</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be loaded dynamically -->
+                </div>
+
+                <!-- Load More -->
+                <div class="load-more" id="loadMore" style="display: none;">
+                    <button class="btn btn-secondary">Load More Products</button>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>StyleCraft</h3>
+                    <p>Premium men's clothing for the modern gentleman.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +91 9342135410</li>
+                        <li><i class="fas fa-envelope"></i> dkcart@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Puthiamputhur, Thoothukudi - 628 402.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 StyleCraft. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/shop.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
